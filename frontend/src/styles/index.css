@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', 'Noto Sans Tamil', Georgia, serif;
+  }
+}
+
+@layer components {
+  .container-brand {
+    @apply mx-auto w-full max-w-[1920px] px-4 sm:px-6 lg:px-10 xl:px-14;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-800 px-6 py-3 text-sm font-semibold text-cream-50 shadow-soft transition-all duration-200 hover:bg-forest-900 hover:shadow-card active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-forest-950 shadow-soft transition-all duration-200 hover:bg-gold-300 hover:shadow-card active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-800/20 bg-white px-6 py-3 text-sm font-semibold text-forest-900 transition-all duration-200 hover:border-forest-800 hover:bg-forest-50 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-wood-200 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-wood-400 focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/15 transition;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-wood-200/70 bg-white shadow-soft;
+  }
+}
