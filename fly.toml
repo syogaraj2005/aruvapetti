@@ -1,0 +1,33 @@
+# fly.toml — ARUVAPETTI Full-Stack Deployment on Fly.io
+app = "aruvapetti-ecommerce"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  SERVE_FRONTEND = "true"
+  PAYMENT_GATEWAY_PROVIDER = "razorpay"
+  PAYMENT_MODE = "test"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

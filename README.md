@@ -113,3 +113,23 @@ git push -u origin main
 1. Import the GitHub repository into [Vercel](https://vercel.com) or [Netlify](https://netlify.com) with Root Directory `frontend`.
 2. Build Command: `npm run build` | Output Directory: `dist` (SPA rewrites are preconfigured in `frontend/vercel.json` and `frontend/netlify.toml`).
 3. Set environment variable: `VITE_API_URL=https://<your-backend-domain>/api`.
+
+### 5. Single-Command Full-Stack Deployment on Fly.io
+This project includes a production `Dockerfile` and `fly.toml` (region `sin` / Singapore, port `8080`, health check `/api/health`) that serves both the React frontend and Express API from one Fly.io app:
+
+```powershell
+# 1. Install Fly CLI (if not installed) & sign in
+irm https://fly.io/install.ps1 | iex
+fly auth login
+
+# 2. Launch & configure secrets (replace with your MongoDB Atlas URI & strong JWT secret)
+cd aruvapetti-ecommerce
+fly launch --no-deploy --copy-config
+fly secrets set MONGO_URI="mongodb+srv://<user>:<pass>@cluster.mongodb.net/aruvapetti_ecommerce" JWT_SECRET="replace_with_strong_secret" CLIENT_URL="https://aruvapetti-ecommerce.fly.dev"
+
+# 3. Deploy live
+fly deploy
+
+# 4. Seed the 4 categories & admin account on your deployed Fly.io machine
+fly ssh console -C "node /app/backend/utils/seed.js"
+```
