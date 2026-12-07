@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import ProductCard from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/SkeletonLoader';
 import { useDebounce } from '../hooks/useDebounce';
+import { fallbackCategories, fallbackProducts } from '../utils/fallbackCatalog';
 
 export default function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -30,8 +31,11 @@ export default function ProductsPage() {
   useEffect(() => {
     api
       .get('/categories')
-      .then((res) => setCategories(res.data.categories || []))
-      .catch(() => {});
+      .then((res) => {
+        const cats = res.data?.categories;
+        setCategories(Array.isArray(cats) ? cats : fallbackCategories);
+      })
+      .catch(() => setCategories(fallbackCategories));
   }, []);
 
   const fetchProducts = useCallback(async () => {
@@ -45,11 +49,33 @@ export default function ProductsPage() {
       if (availability !== 'all') params.availability = availability;
 
       const { data } = await api.get('/products', { params });
-      setProducts(data.products || []);
+      if (!Array.isArray(data?.products)) throw new Error('Static host fallback');
+      setProducts(data.products);
       setTotalPages(data.pages || 1);
       setTotalCount(data.total || 0);
-    } catch (err) {
-      console.error(err);
+    } catch {
+      let list = [...fallbackProducts];
+      if (debouncedSearch.trim()) {
+        const q = debouncedSearch.trim().toLowerCase();
+        list = list.filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.tamilName.toLowerCase().includes(q) ||
+            p.shortDescription.toLowerCase().includes(q)
+        );
+      }
+      if (category !== 'all') {
+        list = list.filter((p) => p.category?.slug === category || p.category?._id === category);
+      }
+      if (minPrice !== '') list = list.filter((p) => p.price >= Number(minPrice));
+      if (maxPrice !== '') list = list.filter((p) => p.price <= Number(maxPrice));
+      if (availability !== 'all') list = list.filter((p) => p.availability === availability);
+      if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') list.sort((a, b) => b.averageRating - a.averageRating);
+      setProducts(list);
+      setTotalPages(1);
+      setTotalCount(list.length);
     } finally {
       setLoading(false);
     }

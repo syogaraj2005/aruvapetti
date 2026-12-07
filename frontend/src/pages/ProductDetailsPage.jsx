@@ -18,6 +18,7 @@ import { useSettings } from '../context/SettingsContext';
 import { getProductWhatsAppUrl } from '../services/whatsapp';
 import { PageLoader } from '../components/SkeletonLoader';
 import ProductCard from '../components/ProductCard';
+import { fallbackProducts, fallbackReviews } from '../utils/fallbackCatalog';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -41,13 +42,25 @@ export default function ProductDetailsPage() {
     api
       .get(`/products/${id}`)
       .then((res) => {
+        if (!res.data?.product) throw new Error('Static host fallback');
         setProduct(res.data.product);
         setReviews(res.data.reviews || []);
         setRelatedProducts(res.data.relatedProducts || []);
         setSelectedSize(res.data.product?.availableSizes?.[0] || '');
         setActiveImage(0);
       })
-      .catch(() => setProduct(null))
+      .catch(() => {
+        const match = fallbackProducts.find((p) => p.slug === id || p._id === id);
+        if (match) {
+          setProduct(match);
+          setReviews(fallbackReviews.filter((r) => r.product._id === match._id));
+          setRelatedProducts(fallbackProducts.filter((p) => p._id !== match._id));
+          setSelectedSize(match.availableSizes?.[0] || '');
+          setActiveImage(0);
+        } else {
+          setProduct(null);
+        }
+      })
       .finally(() => setLoading(false));
   }, [id]);
 

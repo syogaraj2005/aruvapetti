@@ -42,7 +42,7 @@ import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <LanguageProvider>
         <SettingsProvider>
           <AuthProvider>

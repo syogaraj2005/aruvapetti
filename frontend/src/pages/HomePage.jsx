@@ -23,6 +23,7 @@ import ProductCard from '../components/ProductCard';
 import LocationMapCard from '../components/LocationMapCard';
 import { ProductCardSkeleton } from '../components/SkeletonLoader';
 import { getGeneralWhatsAppUrl } from '../services/whatsapp';
+import { fallbackProducts, fallbackReviews } from '../utils/fallbackCatalog';
 import heroBgImg from '../assets/hero-bg.jpg';
 import workshopImg from '../assets/workshop.jpg';
 
@@ -41,10 +42,13 @@ export default function HomePage() {
           api.get('/products?limit=4&sort=oldest'),
           api.get('/reviews'),
         ]);
-        setProducts(prodRes.data.products || []);
-        setReviews((revRes.data.reviews || []).slice(0, 4));
-      } catch (err) {
-        console.error('Failed to load homepage:', err.message);
+        const apiProducts = prodRes.data?.products;
+        const apiReviews = revRes.data?.reviews;
+        setProducts(Array.isArray(apiProducts) ? apiProducts : fallbackProducts);
+        setReviews((Array.isArray(apiReviews) ? apiReviews : fallbackReviews).slice(0, 4));
+      } catch {
+        setProducts(fallbackProducts);
+        setReviews(fallbackReviews.slice(0, 4));
       } finally {
         setLoadingProducts(false);
       }

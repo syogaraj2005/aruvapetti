@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { fallbackProducts, fallbackReviews } from '../utils/fallbackCatalog';
 
 export default function ReviewsPage() {
   const { user } = useAuth();
@@ -33,9 +34,17 @@ export default function ReviewsPage() {
   useEffect(() => {
     Promise.all([api.get('/reviews'), api.get('/products?limit=10')])
       .then(([revRes, prodRes]) => {
-        setReviews(revRes.data.reviews || []);
-        setStats(revRes.data.stats || { total: 0, averageRating: 0 });
-        setProducts(prodRes.data.products || []);
+        const revs = revRes.data?.reviews;
+        const prods = prodRes.data?.products;
+        if (!Array.isArray(revs) || !Array.isArray(prods)) throw new Error('Fallback');
+        setReviews(revs);
+        setStats(revRes.data.stats || { total: revs.length, averageRating: 4.8 });
+        setProducts(prods);
+      })
+      .catch(() => {
+        setReviews(fallbackReviews);
+        setStats({ total: fallbackReviews.length, averageRating: 4.8 });
+        setProducts(fallbackProducts);
       })
       .finally(() => setLoading(false));
   }, []);
