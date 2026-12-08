@@ -19,14 +19,14 @@ export default function BrandLogo({ light = false, compact = false }) {
         />
       ) : (
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+          className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
             light
               ? 'border-gold-300/30 bg-forest-800 text-gold-300'
               : 'border-forest-800/15 bg-forest-800 text-gold-300 shadow-soft'
           }`}
         >
           {/* Traditional Aruvapetti & Curved Craft Emblem */}
-          <svg viewBox="0 0 36 36" fill="none" className="h-6 w-6">
+          <svg viewBox="0 0 36 36" fill="none" className="h-5 w-5 sm:h-6 sm:w-6">
             <rect
               x="7"
               y="10"
@@ -53,9 +53,9 @@ export default function BrandLogo({ light = false, compact = false }) {
       )}
 
       {!compact && (
-        <div className="leading-tight">
+        <div className="min-w-0 leading-tight">
           <span
-            className={`block font-display text-lg font-bold tracking-tight ${
+            className={`block truncate font-display text-base sm:text-lg font-bold tracking-tight ${
               light ? 'text-cream-50' : 'text-forest-900'
             }`}
           >

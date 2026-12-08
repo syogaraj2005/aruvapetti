@@ -45,6 +45,13 @@ export default function Navbar() {
     setSearchOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   const handleNavSearch = (e) => {
     e.preventDefault();
     const params = new URLSearchParams();
@@ -79,8 +86,8 @@ export default function Navbar() {
           : 'bg-white/95 backdrop-blur-md border-b border-forest-900/5'
       }`}
     >
-      <div className="flex h-20 w-full items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
-        <Link to="/" aria-label="ARUVAPETTI Home" className="shrink-0">
+      <div className="flex h-16 sm:h-20 w-full items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
+        <Link to="/" aria-label="ARUVAPETTI Home" className="min-w-0 shrink">
           <BrandLogo />
         </Link>
 
@@ -109,8 +116,11 @@ export default function Navbar() {
           {/* Search Icon Toggle */}
           <button
             type="button"
-            onClick={() => setSearchOpen((prev) => !prev)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition ${
+            onClick={() => {
+              setMobileOpen(false);
+              setSearchOpen((prev) => !prev);
+            }}
+            className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border transition ${
               searchOpen
                 ? 'border-forest-800 bg-forest-800 text-cream-50'
                 : 'border-wood-200 bg-white text-forest-900 hover:border-forest-700 hover:bg-forest-50'
@@ -125,24 +135,28 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-wood-200 bg-white px-2.5 2xl:px-3 text-xs font-semibold text-forest-900 transition hover:border-forest-700 hover:bg-forest-50"
+            className="inline-flex h-8 sm:h-9 items-center gap-1 whitespace-nowrap rounded-full border border-wood-200 bg-white px-2 sm:px-2.5 2xl:px-3 text-[11px] sm:text-xs font-semibold text-forest-900 transition hover:border-forest-700 hover:bg-forest-50"
             title="Switch Language (தமிழ் / English)"
           >
             <Languages className="h-3.5 w-3.5 text-forest-700" />
-            <span>{lang === 'en' ? 'தமிழ்' : 'English'}</span>
+            <span className="sm:hidden">{lang === 'en' ? 'தமிழ்' : 'EN'}</span>
+            <span className="hidden sm:inline">{lang === 'en' ? 'தமிழ்' : 'English'}</span>
           </button>
 
           {/* Cart */}
           <button
             type="button"
-            onClick={() => setDrawerOpen(true)}
-            className="relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-wood-200 bg-white px-2.5 2xl:px-3 text-xs font-semibold text-forest-900 transition hover:border-forest-700 hover:bg-forest-50"
+            onClick={() => {
+              setMobileOpen(false);
+              setDrawerOpen(true);
+            }}
+            className="relative inline-flex h-8 sm:h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-wood-200 bg-white px-2 sm:px-2.5 2xl:px-3 text-xs font-semibold text-forest-900 transition hover:border-forest-700 hover:bg-forest-50"
             aria-label="Shopping Cart"
           >
             <ShoppingBag className="h-4 w-4 text-forest-800" />
             <span className="hidden sm:inline">{t.nav.cart}</span>
             {itemCount > 0 && (
-              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gold-400 px-1.5 text-[11px] font-bold text-forest-950">
+              <span className="flex h-4 min-w-[16px] sm:h-5 sm:min-w-[20px] items-center justify-center rounded-full bg-gold-400 px-1 sm:px-1.5 text-[10px] sm:text-[11px] font-bold text-forest-950">
                 {itemCount}
               </span>
             )}
@@ -228,11 +242,14 @@ export default function Navbar() {
           {/* Mobile Drawer Button */}
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-wood-200 bg-white text-forest-900 xl:hidden"
+            onClick={() => {
+              setSearchOpen(false);
+              setMobileOpen((prev) => !prev);
+            }}
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-wood-200 bg-white text-forest-900 xl:hidden"
             aria-label="Menu"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
           </button>
         </div>
       </div>
@@ -288,60 +305,109 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Navigation */}
+      {/* Full-Screen Mobile Navigation Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-wood-200 bg-cream-50 xl:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 top-16 sm:top-20 bottom-0 z-40 flex h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] w-full flex-col justify-between overflow-y-auto border-t border-wood-200 bg-cream-50 px-5 py-6 xl:hidden"
           >
-            <div className="container-brand flex flex-col gap-1 py-4">
+            <div className="flex flex-col gap-1.5">
               {navItems.map((item) => (
-                <Link
+                <NavLink
                   key={item.to}
                   to={item.to}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-forest-900 hover:bg-forest-50"
+                  end={item.to === '/'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition ${
+                      isActive
+                        ? 'bg-forest-800 text-cream-50 shadow-soft'
+                        : 'text-forest-950 hover:bg-white'
+                    }`
+                  }
                 >
-                  {item.label}
-                </Link>
+                  <span>{item.label}</span>
+                  <ArrowRight className="h-4 w-4 opacity-50" />
+                </NavLink>
               ))}
-              <Link
+              <NavLink
                 to="/wholesale"
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-forest-900 hover:bg-forest-50"
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition ${
+                    isActive
+                      ? 'bg-forest-800 text-cream-50 shadow-soft'
+                      : 'text-forest-950 hover:bg-white'
+                  }`
+                }
               >
-                {t.nav.wholesale}
-              </Link>
-              <Link
+                <span>{t.nav.wholesale}</span>
+                <ArrowRight className="h-4 w-4 opacity-50" />
+              </NavLink>
+              <NavLink
                 to="/track-order"
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-forest-900 hover:bg-forest-50"
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold transition ${
+                    isActive
+                      ? 'bg-forest-800 text-cream-50 shadow-soft'
+                      : 'text-forest-950 hover:bg-white'
+                  }`
+                }
               >
-                {t.nav.trackOrder}
-              </Link>
-              <div className="mt-3 flex flex-wrap gap-2 border-t border-wood-200 pt-3">
-                {isAuthenticated ? (
-                  <>
-                    <Link to="/account" className="btn-outline flex-1 py-2 text-xs">
-                      {t.nav.myAccount}
-                    </Link>
-                    <Link to="/my-orders" className="btn-outline flex-1 py-2 text-xs">
-                      {t.nav.myOrders}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="btn-outline flex-1 border-red-200 py-2 text-xs text-red-700"
-                    >
-                      {t.nav.logout}
-                    </button>
-                  </>
-                ) : (
-                  <Link to="/login" className="btn-outline w-full py-2 text-xs">
-                    {t.nav.login}
+                <span>{t.nav.trackOrder}</span>
+                <ArrowRight className="h-4 w-4 opacity-50" />
+              </NavLink>
+            </div>
+
+            <div className="mt-6 space-y-3 border-t border-wood-200 pt-5">
+              {isAuthenticated ? (
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Link
+                    to="/account"
+                    onClick={() => setMobileOpen(false)}
+                    className="btn-outline w-full py-3 text-xs"
+                  >
+                    {t.nav.myAccount}
                   </Link>
-                )}
-              </div>
+                  <Link
+                    to="/my-orders"
+                    onClick={() => setMobileOpen(false)}
+                    className="btn-outline w-full py-3 text-xs"
+                  >
+                    {t.nav.myOrders}
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setMobileOpen(false)}
+                      className="btn-gold col-span-2 w-full py-3 text-xs"
+                    >
+                      Admin Dashboard
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="btn-outline col-span-2 w-full border-red-200 py-3 text-xs text-red-700"
+                  >
+                    {t.nav.logout}
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-primary w-full py-3.5 text-sm"
+                >
+                  <User className="h-4 w-4" />
+                  {t.nav.login}
+                </Link>
+              )}
             </div>
           </motion.div>
         )}
