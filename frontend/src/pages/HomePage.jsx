@@ -60,13 +60,22 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* HERO SECTION - RESPONSIVE MOBILE-CENTERED + FULL-SCREEN DESKTOP */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-cream-50 via-cream-100 to-white lg:min-h-[calc(100vh-5rem)]">
-        {/* Desktop Full-Bleed Background Photo */}
+      {/* HERO SECTION - FULL-SCREEN BACKGROUND ON BOTH MOBILE & DESKTOP */}
+      <section className="relative min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100vh-5rem)] w-full overflow-hidden bg-cream-100">
+        {/* Full-Bleed Background Photo (Mobile + Desktop) */}
         <img
           src={heroBgImg}
           alt="Traditional Tamil Nadu climber ascending a coconut palm with Aruvapetti strapped on his back"
-          className="hidden lg:block absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_center] lg:object-center"
+        />
+
+        {/* Mobile Top & Bottom Readability Scrim (keeps middle open for climber & Aruvapetti) */}
+        <div
+          className="lg:hidden absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(252,251,248,0.92) 0%, rgba(252,251,248,0.74) 28%, rgba(252,251,248,0.06) 52%, rgba(252,251,248,0.75) 80%, rgba(255,255,255,0.95) 100%)',
+          }}
         />
 
         {/* Desktop Light Readability Scrim */}
@@ -85,7 +94,7 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative z-10 flex w-full flex-col justify-between px-4 py-8 sm:px-8 lg:min-h-[calc(100vh-5rem)] lg:px-12 xl:px-14 lg:py-14">
+        <div className="relative z-10 flex min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100vh-5rem)] w-full flex-col justify-between px-4 py-7 sm:px-8 lg:px-12 xl:px-14 lg:py-14">
           <div className="mx-auto max-w-2xl space-y-5 text-center lg:mx-0 lg:pt-2 lg:text-left">
             {/* Pill Tag */}
             <motion.div
@@ -145,14 +154,8 @@ export default function HomePage() {
               {t.hero.description}
             </motion.p>
 
-            {/* Dedicated Clean Centered Image Frame for Mobile & Tablet */}
-            <div className="lg:hidden overflow-hidden rounded-3xl border border-wood-200 bg-white p-1.5 shadow-card">
-              <img
-                src={heroBgImg}
-                alt="Traditional Tamil Nadu climber ascending a coconut palm with Aruvapetti strapped on his back"
-                className="aspect-[16/10] w-full rounded-2xl object-cover object-[75%_35%]"
-              />
-            </div>
+            {/* Open Visual Window on Mobile so Climber & Aruvapetti Background Shines Clearly */}
+            <div className="h-44 sm:h-56 lg:hidden" aria-hidden="true" />
 
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
