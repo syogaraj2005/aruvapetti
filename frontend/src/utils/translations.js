@@ -19,7 +19,7 @@ export const translations = {
       logout: 'Logout',
     },
     hero: {
-      tamilHeadline: 'நம் பாரம்பரியத்தின் பெருமை',
+      tamilHeadline: 'Pride of Our Tradition',
       headline: 'Traditional Craftsmanship, Quality You Can Trust.',
       description:
         'Discover traditionally manufactured products crafted with care, dedication and quality.',
