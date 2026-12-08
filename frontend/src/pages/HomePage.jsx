@@ -176,55 +176,10 @@ export default function HomePage() {
                 {t.hero.whatsappBtn}
               </a>
             </div>
-
-            {/* Clean Inline Trust Row */}
-            <div className="grid grid-cols-2 gap-2.5 pt-2 text-left sm:grid-cols-3 md:grid-cols-5">
-              {t.trust.map((item, idx) => {
-                const Icon = trustIcons[idx] || ShieldCheck;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-center gap-2 rounded-xl border border-wood-200/70 bg-white/95 p-2.5 shadow-xs lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
-                  >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest-800/10 text-forest-800">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <span className="text-[11px] font-bold leading-tight text-forest-950">
-                      {item.title}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
           </div>
 
-          {/* Bottom Floating Highlight Bar + Brand Seal */}
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end lg:mt-10">
-            <div className="flex w-full flex-wrap items-center justify-center gap-5 rounded-2xl border border-wood-200/80 bg-white/95 px-5 py-4 text-center shadow-card backdrop-blur-md sm:w-auto sm:justify-start sm:gap-6 sm:px-6 sm:text-left">
-              <div>
-                <p className="font-display text-base font-bold text-forest-900 sm:text-lg">
-                  4 Core Categories
-                </p>
-                <p className="text-[11px] text-wood-600">
-                  Aruvapetti • Palakathi • Aruval Kathi • Belts
-                </p>
-              </div>
-              <div className="hidden h-8 w-px bg-wood-200 sm:block" />
-              <div>
-                <p className="font-display text-base font-bold text-forest-900 sm:text-lg">
-                  Direct Manufacturer
-                </p>
-                <p className="text-[11px] text-wood-600">Retail & Wholesale Supply</p>
-              </div>
-              <div className="hidden h-8 w-px bg-wood-200 sm:block" />
-              <div>
-                <p className="font-display text-base font-bold text-forest-900 sm:text-lg">
-                  Tamil Nadu Craft
-                </p>
-                <p className="text-[11px] text-wood-600">தமிழ் & English Support</p>
-              </div>
-            </div>
-
+          {/* Bottom Brand Seal */}
+          <div className="mt-8 flex justify-center sm:justify-end lg:mt-10">
             <div className="w-full rounded-2xl bg-forest-800 px-5 py-3 text-center text-cream-50 shadow-card sm:w-auto sm:text-right">
               <p className="font-display text-sm font-bold italic text-gold-300">
                 {lang === 'ta' ? 'நம் பாரம்பரியத்தின் பெருமை' : 'Traditional Tamil Nadu Craft'}
